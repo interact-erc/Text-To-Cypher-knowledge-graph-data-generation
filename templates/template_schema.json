@@ -1,0 +1,242 @@
+{
+    "classes": {
+        "Team": {
+            "description": "Team",
+            "properties": {
+                "head_coach": {
+                    "description": "head coach",
+                    "type": "STRING",
+                    "is_identifier": true
+                },
+                "owners": {
+                    "description": "owners",
+                    "type": "LIST[STRING]"
+                },
+                "name": {
+                    "description": "name",
+                    "type": "STRING",
+                    "is_identifier": true,
+                    "is_name": true,
+                    "is_string_matchable": true
+                },
+                "inception_year": {
+                    "description": "founding year",
+                    "type": "INTEGER",
+                    "is_orderable": true
+                }
+            }
+        },
+        "Player": {
+            "description": "Player",
+            "properties": {
+                "date_of_birth": {
+                    "description": "date of birth",
+                    "type": "DATE",
+                    "is_orderable": true
+                },
+                "height_cm": {
+                    "description": "height in centimeters",
+                    "type": "FLOAT",
+                    "is_orderable": true,
+                    "is_averageable": true
+                },
+                "mass_kg": {
+                    "description": "weight",
+                    "type": "FLOAT",
+                    "is_orderable": true,
+                    "is_averageable": true
+                },
+                "gender": {
+                    "description": "gender",
+                    "type": "STRING"
+                },
+                "country_of_citizenship": {
+                    "description": "country of citizenship",
+                    "type": "LIST[STRING]"
+                },
+                "schools_attended": {
+                    "description": "attended schools",
+                    "type": "LIST[STRING]"
+                },
+                "name": {
+                    "description": "name",
+                    "type": "STRING",
+                    "is_identifier": true,
+                    "is_name": true,
+                    "is_string_matchable": true
+                },
+                "place_of_birth": {
+                    "description": "place of birth",
+                    "type": "STRING"
+                },
+                "nicknames": {
+                    "description": "nickname",
+                    "type": "LIST[STRING]",
+                    "is_string_matchable": true
+                },
+                "date_of_death": {
+                    "description": "date of death",
+                    "type": "DATE",
+                    "is_orderable": true
+                },
+                "handedness": {
+                    "description": "handedness",
+                    "type": "STRING"
+                }
+            }
+        },
+        "Venue": {
+            "description": "Venue",
+            "properties": {
+                "name": {
+                    "description": "name",
+                    "type": "STRING",
+                    "is_identifier": true,
+                    "is_name": true,
+                    "is_string_matchable": true
+                }
+            }
+        },
+        "Division": {
+            "description": "Division",
+            "properties": {
+                "name": {
+                    "description": "name",
+                    "type": "STRING",
+                    "is_identifier": true,
+                    "is_name": true
+                }
+            }
+        },
+        "Position": {
+            "description": "Position",
+            "properties": {
+                "name": {
+                    "description": "name",
+                    "type": "STRING",
+                    "is_identifier": true,
+                    "is_name": true
+                }
+            }
+        },
+        "Award": {
+            "description": "Award",
+            "properties": {
+                "name": {
+                    "description": "name",
+                    "type": "STRING",
+                    "is_identifier": true,
+                    "is_name": true,
+                    "is_string_matchable": true
+                }
+            }
+        },
+        "Conference": {
+            "description": "Conference",
+            "properties": {
+                "name": {
+                    "description": "name",
+                    "type": "STRING",
+                    "is_identifier": true,
+                    "is_name": true
+                }
+            }
+        }
+    },
+    "relations": [
+        {
+            "label": "draftedBy",
+            "description": "was drafted by",
+            "domain": "Player",
+            "range": "Team",
+            "reverse_description": "drafted",
+            "properties": {
+                "year": {
+                    "description": "year",
+                    "type": "INTEGER"
+                }
+            }
+        },
+        {
+            "label": "partOfDivision",
+            "description": "are part of",
+            "domain": "Team",
+            "range": "Division",
+            "reverse_description": "include",
+            "properties": {}
+        },
+        {
+            "label": "playsFor",
+            "description": "play for",
+            "domain": "Player",
+            "range": "Team",
+            "reverse_description": "for which play",
+            "properties": {
+                "start_year": {
+                    "description": "start year",
+                    "type": "INTEGER",
+                    "is_nullable_not": true
+                },
+                "end_year": {
+                    "description": "end year",
+                    "type": "INTEGER",
+                    "is_nullable": true,
+                    "is_nullable_not": true
+                },
+                "sport_number": {
+                    "description": "number",
+                    "type": "INTEGER"
+                }
+            }
+        },
+        {
+            "label": "partOfConference",
+            "description": "are part of",
+            "domain": "Division",
+            "range": "Conference",
+            "reverse_description": "include",
+            "properties": {}
+        },
+        {
+            "label": "hasHomeVenue",
+            "description": "has home venue",
+            "domain": "Team",
+            "range": "Venue",
+            "reverse_description": "which is home of",
+            "properties": {
+                "start_year": {
+                    "description": "start year",
+                    "type": "INTEGER",
+                    "is_nullable_not": true
+                },
+                "end_year": {
+                    "description": "end year",
+                    "type": "INTEGER",
+                    "is_nullable": true,
+                    "is_nullable_not": true
+                }
+            }
+        },
+        {
+            "label": "receivesAward",
+            "description": "received",
+            "domain": "Player",
+            "range": "Award",
+            "reverse_description": "was received by",
+            "properties": {
+                "year": {
+                    "description": "year",
+                    "type": "INTEGER"
+                }
+            }
+        },
+        {
+            "label": "playsPosition",
+            "description": "played",
+            "domain": "Player",
+            "range": "Position",
+            "reverse_description": "are played by",
+            "properties": {}
+        }
+    ]
+}

@@ -1,0 +1,166 @@
+# queries to generate
+num_query_patterns: 10
+max_query_retries: 3
+max_nodes_per_graph: 4
+min_nodes_per_graph: 1
+prob_generating_single_query: 0.8
+prob_generating_comparison_query: 0.05
+prob_generating_union_query: 0.05
+prob_generating_call_sub_query: 0.05
+prob_generating_yesno_query: 0.05
+force_class: null # [class1, class2, ...]
+force_relation: null # [rel1, rel2, ...]
+# aggregators
+prob_aggregator_node: 0.1
+prob_aggregator_relation: 0.1
+prob_aggregator_sum: 0.2
+prob_aggregator_avg: 0.2
+prob_aggregator_count: 0.2
+prob_aggregator_max: 0.2
+prob_aggregator_min: 0.2
+
+prob_count_aggregator_has_property: 0
+aggregator_node_max_num: 2
+prob_aggregator_node_multiple: 0.2
+prob_nested_aggregator: 0.2
+prob_nested_order_aggr_no_constraint: 0.8
+
+#single query
+prob_loop_relation: 0.05
+prob_hop_relation: 0.02
+hop_relation_min_limit: 3
+prob_hop_relation_has_max: 0.7
+hop_relation_max_limit: 5
+prob_hop_relation_has_name: 0.4
+hop_relation_max_query_nodes: 3
+#comparison query
+comparison_query_operation_prob: 0.5
+comparison_query_max_subgraphs: 2
+#union query
+union_query_max_subgraphs: 2
+#call sub query
+callsub_query_max_passed_nodes: 2
+callsub_query_sub_prob_aggregator_node: 0.9
+#yesno query
+yesno_query_has_condition_prob: 0.5
+
+#schema
+use_schema_field_string_matchable: True
+use_schema_field_is_orderable: False
+use_schema_field_is_averageable: False
+use_schema_field_is_summable: False
+use_schema_field_relation_is_countable: True
+
+# grounder settings
+grounder_max_iterations: 3
+grounder_max_res_iterations: 3
+
+# nodes and relations settings
+relations_max_same_type: 2
+relations_max_same_type_parallel: 2
+relations_max_query_stacked: 2
+relations_max_relation_stacked: 3
+prob_relation_stacked: 0.01
+prob_relation_stacked_any: 0.1
+nodes_max_same_type: 3
+nodes_max_with_constraints: 3
+nodes_edge_max_without_constraints: 1
+nodes_max_constraints_single_node: 2
+prob_node_multiple_constraints: 0.15
+prob_node_or_disjunction_constraint: 0.1
+prob_comparable_constraint: 0.4
+prob_string_matchable_constraint: 0.1
+prob_constraint_negation: 0.1
+prob_is_nullable_constraint: 0.1
+answers_max_number: 3
+prob_answer_return_property: 0.5
+prob_answer_be_aggregator: 0.15
+prob_answer_be_relation: 0.1
+prob_answer_rel_be_aggregator: 0.2 
+prob_answer_be_nested_aggregator: 0.2
+prob_answer_rel_be_nested_aggregator: 0.1
+prob_answer_count_aggr_property: 0
+prob_answer_return_node_aggregator: 0.3
+prob_group_by_prop_answer: 0.2
+prob_limit_answer: 0.01
+limit_answer_max: 6
+avoid_mix_whole_prop_answers: True
+avoid_return_aggregator_same_node: True
+identifier_properties_only_in_edge_nodes: True
+no_identifier_property_in_answer_node: True
+scale_comparable_constraints: True
+scale_number_max_percentage: 10
+scale_date_max_days_offset: 4000
+scale_float_smart_round: True
+grounder_datetime_reset_time: True
+prob_count_optional_match: 0.5
+
+# ans aggr
+prob_answer_aggr_is_sum: 0.2
+prob_answer_aggr_is_avg: 0.2
+prob_answer_aggr_is_count: 0.2
+prob_answer_aggr_is_max: 0.2
+prob_answer_aggr_is_min: 0.2
+
+prob_answer_rel_aggr_is_sum: 0.4
+prob_answer_rel_aggr_is_avg: 0.4
+prob_answer_rel_aggr_is_count: 0.2
+prob_answer_rel_aggr_is_max: 0.1
+prob_answer_rel_aggr_is_min: 0.1
+
+# max min aggr
+aggr_max_min_top_n: True
+aggr_max_min_top_n_prob: 0.4
+aggr_max_min_top_n_max: 5
+aggr_max_min_top_n_infinite_prob: 0.25
+
+prob_relation_constraint: 0.05
+relations_max_with_constraints: 1
+relations_max_constraints_single_relation: 2
+prob_relation_multiple_constraints: 0.4
+
+#neo4j
+neo4j_transaction_timeout: 10
+
+#property constraints string matching
+prob_constraint_contains: 0.33
+prob_constraint_starts_with: 0.33
+prob_constraint_ends_with: 0.33
+prob_constraint_starts_with_full_word: 0.2
+prob_constraint_ends_with_full_word: 0.2
+#property constraints comparable
+prob_constraint_greater: 0.25
+prob_constraint_greater_equal: 0.25
+prob_constraint_less: 0.25
+prob_constraint_less_equal: 0.25
+
+# components probabilities
+prob_property_component: 0.3
+# components prob: DATE
+prob_prop_component_date_year: 0.33
+prob_prop_component_date_month: 0.33
+prob_prop_component_date_day: 0.33
+# components prob: TIME
+prob_prop_component_time_hour: 0.25
+prob_prop_component_time_minute: 0.25
+prob_prop_component_time_second: 0.25
+prob_prop_component_time_microsecond: 0.25
+# components prob: DATETIME
+prob_prop_component_datetime_year: 0.142
+prob_prop_component_datetime_month: 0.142
+prob_prop_component_datetime_day: 0.142
+prob_prop_component_datetime_hour: 0.142
+prob_prop_component_datetime_minute: 0.142
+prob_prop_component_datetime_second: 0.142
+prob_prop_component_datetime_date: 0.142
+# components prob: LOCALDATETIME
+prob_prop_component_localdatetime_year: 0.166
+prob_prop_component_localdatetime_month: 0.166
+prob_prop_component_localdatetime_day: 0.166
+prob_prop_component_localdatetime_hour: 0.166
+prob_prop_component_localdatetime_minute: 0.166
+prob_prop_component_localdatetime_second: 0.166
+# components prob: POINT
+prob_prop_component_point_x: 0.33
+prob_prop_component_point_y: 0.33
+prob_prop_component_point_z: 0.33

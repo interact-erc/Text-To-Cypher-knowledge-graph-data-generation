@@ -1,0 +1,9 @@
+Does the following query make sense?
+Consider only the logical meaning. The syntax is correct, it is just a newer cypher version.
+You have to consider if this is something someone would ask or it would just be confusing.
+We also provide a schematic meaning of the query in natural language
+answer with yes or no in between <sense> tags. You can include a very short explanation in between <explanation> tags.
+Query:
+[[QUESTION]]
+
+[[QUERY]]
