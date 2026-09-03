@@ -34,8 +34,8 @@ def get_classes_properties(conn, class_name):
         for j in i:
             for k in j:
                 if k not in properties:
-                    #properties[k] = {"description": '', "type": ''}
-                    properties[k] = {"description": "", "type": 'STRING'}
+                    properties[k] = {"description": '', "type": ''}
+                    #properties[k] = {"description": "", "type": 'STRING'}
 
     return properties
 
