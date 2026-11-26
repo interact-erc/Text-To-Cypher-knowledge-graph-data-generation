@@ -23,6 +23,8 @@ Install the necessary packages using pip:
 pip install -r requirements.txt
 ```
 
+## Paper Data
+You can find code, data and predictions [here](https://github.com/interact-erc/Text-To-Cypher-knowledge-graph-data-generation/releases/download/v1.0.0/CYQUARK_camera_ready_files_v1.zip) for the paper _Achieving Precise Text-To-Cypher Via Grounded Knowledge Graph Data Generation_
 
 
 ## Citations
